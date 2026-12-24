@@ -1,0 +1,18 @@
+--- a/dreamplace/NesterovAcceleratedGradientOptimizer.py
++++ b/dreamplace/NesterovAcceleratedGradientOptimizer.py
+@@ -119,6 +119,7 @@
+                 while True:
+                     #with torch.autograd.profiler.profile(use_cuda=True) as prof:
+                     u_kp1 = v_k - alpha_k*g_k
++                    if hasattr(self, "root_pin_project"): self.root_pin_project(u_kp1)
+                     #constraint_fn(u_kp1)
+                     v_kp1.data.copy_(u_kp1 + coef*(u_kp1-u_k))
+                     # make sure v_kp1 subjects to constraints
+@@ -218,6 +219,7 @@
+                 
+                 # one step
+                 u_kp1 = v_k - step_size*g_k
++                if hasattr(self, "root_pin_project"): self.root_pin_project(u_kp1)
+                 v_kp1.data.copy_(u_kp1 + coef*(u_kp1-u_k))
+                 constraint_fn(v_kp1)
+                 group['obj_eval_count'] += 1
